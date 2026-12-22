@@ -1,0 +1,8 @@
+d = 6, radii 12, L = 16, K = 12, constraints 5024
+multipliers: 4 eq, 4986 le, 34 psd (all matrices positive definite)  (1s)
+G_dl = 0.999999996086, C0 = -1.786169850685e-02, residual sum |G_v|/h_l = 6.305e-09
+tail t >= 400: g >= [0.0083743603086008628348027847195622988932 +/- 4.24e-41] (need >= -eta = -5.000e-05)
+  2000 intervals, at t = 190.70, min g(mid) = -1.458e-05 (180s)
+  4000 intervals, at t = 390.70, min g(mid) = -1.458e-05 (363s)
+covering of [0, 400]: 4093 intervals (smallest width 1.25e-02), min g at midpoints -1.4576e-05  (372s)
+RESULT: d = 6: m1(R^6) <= exact <= 0.0179117049 ; chi(R^6) = chi_m(R^6) >= 56

@@ -1,0 +1,15 @@
+d = 7, radii 8, L = 12, K = 10, constraints 1991
+multipliers: 5 eq, 1960 le, 26 psd (all matrices positive definite)  (0s)
+G_dl = 0.999999995858, C0 = -9.671678154420e-03, residual sum |G_v|/h_l = 5.438e-09
+odd d: gamma_1/gamma_0 = 0.0000
+odd d: asymptotic amplitude of the derivative terms <= [0.00030020577712839783014581911094056817892 +/- 2.70e-42] (leading [0.00025966188727500000000000000000000000000 +/- 3.92e-42])
+tail t >= 1500: g >= [0.0054051784348593302515651160304631112680 +/- 4.83e-42] (need >= -eta = -2.000e-05)
+  2000 intervals, at t = 193.50, min g(mid) = -7.495e-06 (71s)
+  4000 intervals, at t = 393.50, min g(mid) = -7.495e-06 (135s)
+  6000 intervals, at t = 593.50, min g(mid) = -7.495e-06 (195s)
+  8000 intervals, at t = 793.50, min g(mid) = -7.495e-06 (253s)
+  10000 intervals, at t = 993.50, min g(mid) = -7.495e-06 (326s)
+  12000 intervals, at t = 1193.50, min g(mid) = -7.495e-06 (388s)
+  14000 intervals, at t = 1393.50, min g(mid) = -7.495e-06 (441s)
+covering of [0, 1500]: 15065 intervals (smallest width 1.25e-02), min g at midpoints -7.4952e-06  (469s)
+RESULT: d = 7: m1(R^7) <= exact <= 0.0096916837 ; chi(R^7) = chi_m(R^7) >= 104

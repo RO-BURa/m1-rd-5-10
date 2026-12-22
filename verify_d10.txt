@@ -1,0 +1,8 @@
+d = 10, radii 10, L = 14, K = 12, constraints 3551
+multipliers: 6 eq, 3515 le, 30 psd (all matrices positive definite)  (1s)
+G_dl = 0.999999999997, C0 = -1.349249125373e-03, residual sum |G_v|/h_l = 6.163e-10
+tail t >= 400: g >= [0.00069372115206076731395248733420573654121 +/- 8.21e-43] (need >= -eta = -1.000e-07)
+  2000 intervals, at t = 175.70, min g(mid) = -4.431e-08 (142s)
+  4000 intervals, at t = 375.70, min g(mid) = -4.431e-08 (288s)
+covering of [0, 400]: 4243 intervals (smallest width 3.13e-03), min g at midpoints -4.4312e-08  (306s)
+RESULT: d = 10: m1(R^10) <= exact <= 0.0013493498 ; chi(R^10) = chi_m(R^10) >= 742
