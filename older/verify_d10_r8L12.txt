@@ -1,8 +1,0 @@
-d = 10, radii 8, L = 12, K = 10, constraints 1992
-multipliers: 6 eq, 1960 le, 26 psd (all matrices positive definite)  (0s)
-G_dl = 0.999999995991, C0 = -1.364232151222e-03, residual sum |G_v|/h_l = 3.945e-09
-tail t >= 400: g >= [0.00072372552162432198080610065255885494470 +/- 1.36e-42] (need >= -eta = -1.000e-07)
-  2000 intervals, at t = 185.40, min g(mid) = -1.640e-08 (82s)
-  4000 intervals, at t = 385.40, min g(mid) = -1.640e-08 (156s)
-covering of [0, 400]: 4146 intervals (smallest width 6.25e-03), min g at midpoints -1.6401e-08  (161s)
-RESULT: d = 10: m1(R^10) <= exact <= 0.0013643362 ; chi(R^10) = chi_m(R^10) >= 733

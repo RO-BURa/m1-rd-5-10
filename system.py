@@ -12,11 +12,15 @@ For shells of radii r_i, r_j around an anchor 0 in K, the conditional triple den
   m_ij(c) = sum_l h_l M_l[i, j] P_l(c),  h_l = dimension of degree-l spherical harmonics in R^d.
 
 Valid constraints (finite variables dl = delta and M_l[i, j], i <= j, l <= L; the measure mu):
-  mass   dl + mu(0, inf) = 1                       (escaping mass: see the search; the verifier only needs g >= -eta)
+  mass   dl + mu(0, inf) = 1                       (the verifier uses mu(0, inf) = 1 - dl and g >= -eta)
   F1     phi(1) = 0
   H_j    int t^j jt_j(t) dmu = 0, j = 1..J, J = floor((d-1)/2)   (radial derivatives of the spherical average of F vanish
          at r = 1, because F vanishes on an annulus around the unit sphere; Davies, Theorem 8.1)
   phi>=0 phi(r) >= 0 on a rational grid of r
+  tri    phi(a) + phi(b) - phi(a + b) <= 1 for listed rational a, b > 0   (collinear points 0, a u, (a + b) u with weights
+         (1, -1, 1): n = 1_K(x) - 1_K(x + a u) + 1_K(x + (a + b) u) is an integer, so n (n - 1) >= 0; average over x and
+         over the direction u.  The case a = b is Crocker's inequality 2 f(a) - f(2a) <= 1 (Zenodo 10.5281/zenodo.23452776);
+         general a, b is used in the truth-mines Lean packages (github.com/tomato414941/truth-mines, UnitDistanceDensity7D/10D))
   mode   [[1, phi_i], [phi_j, M_0]] >= 0 and M_l >= 0 (l >= 1)   (T is a positive semidefinite kernel)
   diag   sum_{l <= L} h_l M_l[i, i] <= phi(r_i)       (m_ii(1) = phi(r_i) and the omitted terms l > L are >= 0)
   Bern   for every Bernstein polynomial b_a of degree K <= L on [-1, 1] (b_a >= 0), with s = int m_ij b_a dsigma:
@@ -68,7 +72,8 @@ def poly_mul(p, q):
 
 
 class System:
-    def __init__(self, d, R, L, K, rgrid, Jmax=None):
+    def __init__(self, d, R, L, K, rgrid, Jmax=None, tri=None):
+        self.tri = [(Q(a), Q(b)) for a, b in (tri or [])]
         self.d = d; self.nu = Fr(d - 2, 2); self.J = (d - 1) // 2 if Jmax is None else min(Jmax, (d - 1) // 2)
         self.R = [Q(r) for r in R]; self.n = len(self.R); self.L = L; self.K = K
         self.rgrid = [Q(r) for r in rgrid]
@@ -122,6 +127,9 @@ class System:
             C.append(('eq', Lin({}, {('h', j): 1}, 0), ('H', j)))
         for k, r in enumerate(self.rgrid):
             C.append(('le', self.phi(r).scale(-1), ('phi>=0', k)))
+        # collinear three-point (hypermetric) inequalities: phi(a) + phi(b) - phi(a + b) <= 1
+        for k, (a, b) in enumerate(self.tri):
+            C.append(('le', self.phi(a).add(self.phi(b)).add(self.phi(a + b), -1).add(Lin({}, {}, -1)), ('tri', k)))
         ph = [self.phi(r) for r in R]
         # modes
         for l in range(L + 1):
@@ -164,6 +172,11 @@ class System:
             C.append(('psd', (n + 1, ent), ('bridge', l)))
         self.cons = C
         return C
+
+
+def from_cfg(cfg):
+    return System(cfg["d"], [Fr(x) for x in cfg["R"]], cfg["L"], cfg["K"], [Fr(x) for x in cfg["rgrid"]], cfg.get("Jmax"),
+                  [(Fr(a), Fr(b)) for a, b in cfg.get("tri", [])])
 
 
 def mvar_bound(sysm, v):

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""verify.py -- exact verifier for the anchored three-point bound on m1(R^d).  Written with AI Assistant.
-usage: python3 verify.py cert.json            (needs python-flint; the constraint system is in system.py)
+"""verify.py -- exact verifier for the anchored three-point bound on m1(R^d) (constraint system system2.py: system.py
+plus moment-matrix (SOS) forms of the Boolean inequalities and triangle inequalities).  Written with AI Assistant.
+usage: python3 verify.py cert.json            (needs python-flint; the constraint system is in system2.py, built on system.py)
+                                     env TT overrides the end T of the covering (the tail bound is proved from T on)
 
-Argument.  Every constraint of system.py holds for the (normalised) data of a periodic compact set avoiding an interval
+Argument.  Every constraint of system2.py (and system.py) holds for the (normalised) data of a periodic compact set avoiding an interval
 of distances around 1.  With multipliers y (equalities), lam >= 0 (inequalities 'expr <= 0') and Z >= 0 (constraints
 'Mat >= 0'), the combination
    S = sum y expr_eq + sum lam expr_le - sum <Z, Mat>
@@ -18,12 +20,12 @@ import sys, os, json, time, math
 from fractions import Fraction as Fr
 from flint import arb, ctx
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import system as SY
+import system2 as SY
 ctx.prec = 128
 log = lambda *a: print(*a, flush=True); T0 = time.time()
 cert = json.load(open(sys.argv[1])); cfg = cert["cfg"]; eta = Fr(cert["eta"])
 d = cfg["d"]
-S = SY.System(d, [Fr(x) for x in cfg["R"]], cfg["L"], cfg["K"], [Fr(x) for x in cfg["rgrid"]], cfg.get("Jmax"))
+S = SY.make(cfg)
 C = S.build(); byname = {json.dumps(c[2]): c for c in C}
 log("d = %d, radii %d, L = %d, K = %d, constraints %d" % (d, S.n, S.L, S.K, len(C)))
 
@@ -121,7 +123,7 @@ def gval(t, orders):
                 v = [a0 * b0, a1 * b0 + a0 * b1, a2 * b0 + 2 * a1 * b1 + a0 * b2][o]
             out[o] += c * v
     return out
-TT = Fr(cert["cfg"].get("T", 400)); W0 = Fr(cert["cfg"].get("W0", "1/10"))
+TT = Fr(os.environ.get("TT", cert["cfg"].get("T", 400))); W0 = Fr(cert["cfg"].get("W0", "1/10"))
 # tail bound on [T, inf)
 def Bmu(k, a):
     x = a * A(TT); mu = NU + k

@@ -7,11 +7,11 @@ usage: mkcert.py IN.pkl OUT.json ETA [SCALE_EXP]   Not part of the proof.  Writt
 import sys, os, json, pickle, numpy as np
 from fractions import Fraction as Fr
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-import system as SY
+import system2 as SY
 m = pickle.load(open(sys.argv[1], "rb")); out = sys.argv[2]; eta = sys.argv[3]
 D = 10 ** int(sys.argv[4] if len(sys.argv) > 4 else 15)
 cfg = m["cfg"]
-S = SY.System(cfg["d"], [Fr(x) for x in cfg["R"]], cfg["L"], cfg["K"], [Fr(x) for x in cfg["rgrid"]], cfg.get("Jmax"))
+S = SY.make(cfg)
 C = S.build(); idx = {C[ci][2]: ci for ci in range(len(C))}
 rnd = lambda x: Fr(round(x * D), D)
 eq = {ci: rnd(y) for ci, y in m["eq"].items()}

@@ -1,8 +1,13 @@
-d = 8, radii 12, L = 16, K = 12, constraints 5025
-multipliers: 5 eq, 4986 le, 34 psd (all matrices positive definite)  (1s)
-G_dl = 0.999999993030, C0 = -5.312265377826e-03, residual sum |G_v|/h_l = 7.972e-09
-tail t >= 400: g >= [0.00096307448165572391564467421398175058933 +/- 4.45e-42] (need >= -eta = -1.000e-06)
-  2000 intervals, at t = 191.40, min g(mid) = -4.600e-07 (204s)
-  4000 intervals, at t = 391.40, min g(mid) = -4.600e-07 (398s)
-covering of [0, 400]: 4086 intervals (smallest width 6.25e-03), min g at midpoints -4.6001e-07  (408s)
-RESULT: d = 8: m1(R^8) <= exact <= 0.0053132734 ; chi(R^8) = chi_m(R^8) >= 189
+d = 8, radii 21, L = 24, K = 12, constraints 20216
+multipliers: 5 eq, 17893 le, 2318 psd (all matrices positive definite)  (29s)
+G_dl = 1.000000000319, C0 = -4.985450693189e-03, residual sum |G_v|/h_l = 5.674e-09
+tail t >= 1500: g >= [3.1558432022563960003591309885452437331e-5 +/- 4.69e-43] (need >= -eta = -2.000e-06)
+  2000 intervals, at t = 164.10, min g(mid) = -8.804e-07 (600s)
+  4000 intervals, at t = 364.10, min g(mid) = -8.804e-07 (1169s)
+  6000 intervals, at t = 564.10, min g(mid) = -8.804e-07 (1821s)
+  8000 intervals, at t = 764.10, min g(mid) = -8.804e-07 (2401s)
+  10000 intervals, at t = 964.10, min g(mid) = -8.804e-07 (2902s)
+  12000 intervals, at t = 1164.10, min g(mid) = -8.804e-07 (3397s)
+  14000 intervals, at t = 1364.10, min g(mid) = -8.804e-07 (3888s)
+covering of [0, 1500]: 15359 intervals (smallest width 6.25e-03), min g at midpoints -8.8036e-07  (4252s)
+RESULT: d = 8: m1(R^8) <= exact <= 0.0049874564 ; chi(R^8) = chi_m(R^8) >= 201

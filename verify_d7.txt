@@ -1,15 +1,15 @@
-d = 7, radii 12, L = 16, K = 12, constraints 5025
-multipliers: 5 eq, 4986 le, 34 psd (all matrices positive definite)  (1s)
-G_dl = 0.999999990781, C0 = -9.381046756756e-03, residual sum |G_v|/h_l = 1.171e-08
+d = 7, radii 17, L = 24, K = 12, constraints 14422
+multipliers: 5 eq, 12871 le, 1546 psd (all matrices positive definite)  (16s)
+G_dl = 1.000000015537, C0 = -8.825283644074e-03, residual sum |G_v|/h_l = 5.719e-08
 odd d: gamma_1/gamma_0 = 0.0000
-odd d: asymptotic amplitude of the derivative terms <= [0.00015993784658499587907578794590199535639 +/- 2.26e-42] (leading [3.8929545179999999999999999999999999999e-5 +/- 4.61e-43])
-tail t >= 1500: g >= [0.0038170542770216131341912149113900767510 +/- 3.25e-41] (need >= -eta = -2.000e-05)
-  2000 intervals, at t = 193.90, min g(mid) = -6.497e-06 (216s)
-  4000 intervals, at t = 393.90, min g(mid) = -6.497e-06 (402s)
-  6000 intervals, at t = 593.90, min g(mid) = -6.497e-06 (559s)
-  8000 intervals, at t = 793.90, min g(mid) = -6.497e-06 (699s)
-  10000 intervals, at t = 993.90, min g(mid) = -6.497e-06 (826s)
-  12000 intervals, at t = 1193.90, min g(mid) = -6.497e-06 (960s)
-  14000 intervals, at t = 1393.90, min g(mid) = -6.497e-06 (1096s)
-covering of [0, 1500]: 15061 intervals (smallest width 1.25e-02), min g at midpoints -6.4970e-06  (1170s)
-RESULT: d = 7: m1(R^7) <= exact <= 0.0094010586 ; chi(R^7) = chi_m(R^7) >= 107
+odd d: asymptotic amplitude of the derivative terms <= [0.00015917614159170275799577233976209246044 +/- 1.60e-42] (leading [3.1895255850000000000000000000000000000e-6 +/- 4.06e-44])
+tail t >= 1500: g >= [0.00024194811538006055215021399822275801491 +/- 4.78e-42] (need >= -eta = -1.000e-06)
+  2000 intervals, at t = 177.60, min g(mid) = -5.774e-08 (344s)
+  4000 intervals, at t = 370.60, min g(mid) = -7.870e-08 (649s)
+  6000 intervals, at t = 564.30, min g(mid) = -1.231e-07 (951s)
+  8000 intervals, at t = 761.90, min g(mid) = -1.231e-07 (1273s)
+  10000 intervals, at t = 961.90, min g(mid) = -1.231e-07 (1609s)
+  12000 intervals, at t = 1161.90, min g(mid) = -1.231e-07 (1929s)
+  14000 intervals, at t = 1361.90, min g(mid) = -1.231e-07 (2230s)
+covering of [0, 1500]: 15381 intervals (smallest width 6.25e-03), min g at midpoints -1.2307e-07  (2442s)
+RESULT: d = 7: m1(R^7) <= exact <= 0.0088263407 ; chi(R^7) = chi_m(R^7) >= 114

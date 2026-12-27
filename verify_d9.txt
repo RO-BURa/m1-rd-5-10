@@ -1,13 +1,18 @@
-d = 9, radii 12, L = 16, K = 12, constraints 5026
-multipliers: 6 eq, 4986 le, 34 psd (all matrices positive definite)  (1s)
-G_dl = 0.999999999969, C0 = -2.711223144167e-03, residual sum |G_v|/h_l = 3.516e-11
+d = 9, radii 17, L = 24, K = 12, constraints 14023
+multipliers: 6 eq, 12471 le, 1546 psd (all matrices positive definite)  (17s)
+G_dl = 1.000000000486, C0 = -2.543004892856e-03, residual sum |G_v|/h_l = 5.408e-09
 odd d: gamma_1/gamma_0 = 0.0000
-odd d: asymptotic amplitude of the derivative terms <= [0.0023936639458405935472535797821563555139 +/- 1.63e-41] (leading [0.0023918971226850000000000000000000000000 +/- 4.05e-41])
-tail t >= 1000: g >= [6.2445084005470301212381673862306498907e-7 +/- 8.80e-47] (need >= -eta = -1.000e-06)
-  2000 intervals, at t = 169.80, min g(mid) = -2.592e-07 (227s)
-  4000 intervals, at t = 369.80, min g(mid) = -2.592e-07 (419s)
-  6000 intervals, at t = 568.80, min g(mid) = -2.592e-07 (569s)
-  8000 intervals, at t = 762.60, min g(mid) = -2.592e-07 (713s)
-  10000 intervals, at t = 955.30, min g(mid) = -2.592e-07 (848s)
-covering of [0, 1000]: 10465 intervals (smallest width 6.25e-03), min g at midpoints -2.5921e-07  (880s)
-RESULT: d = 9: m1(R^9) <= exact <= 0.0027122232 ; chi(R^9) = chi_m(R^9) >= 369
+odd d: asymptotic amplitude of the derivative terms <= [0.0019690534502661307011642874510710476535 +/- 4.93e-41] (leading [0.0019685014289850000000000000000000000000 +/- 3.37e-41])
+tail t >= 2000: g >= [1.4167340138622076106610304367360295070e-6 +/- 2.44e-44] (need >= -eta = -1.000e-07)
+  2000 intervals, at t = 139.50, min g(mid) = -9.413e-09 (433s)
+  4000 intervals, at t = 339.50, min g(mid) = -9.413e-09 (812s)
+  6000 intervals, at t = 539.50, min g(mid) = -9.413e-09 (1192s)
+  8000 intervals, at t = 735.50, min g(mid) = -9.413e-09 (1579s)
+  10000 intervals, at t = 928.40, min g(mid) = -9.413e-09 (1967s)
+  12000 intervals, at t = 1120.60, min g(mid) = -9.413e-09 (2355s)
+  14000 intervals, at t = 1312.30, min g(mid) = -9.413e-09 (2679s)
+  16000 intervals, at t = 1503.90, min g(mid) = -9.413e-09 (3063s)
+  18000 intervals, at t = 1695.10, min g(mid) = -9.413e-09 (3400s)
+  20000 intervals, at t = 1886.40, min g(mid) = -9.413e-09 (3702s)
+covering of [0, 2000]: 21190 intervals (smallest width 3.13e-03), min g at midpoints -9.4126e-09  (3901s)
+RESULT: d = 9: m1(R^9) <= exact <= 0.0025431103 ; chi(R^9) = chi_m(R^9) >= 394

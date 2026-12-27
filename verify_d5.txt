@@ -1,15 +1,15 @@
-d = 5, radii 8, L = 12, K = 10, constraints 1990
-multipliers: 4 eq, 1960 le, 26 psd (all matrices positive definite)  (0s)
-G_dl = 0.999999987579, C0 = -3.824550538336e-02, residual sum |G_v|/h_l = 1.904e-08
+d = 5, radii 17, L = 24, K = 12, constraints 14021
+multipliers: 4 eq, 12471 le, 1546 psd (all matrices positive definite)  (17s)
+G_dl = 1.000000000013, C0 = -3.534984079901e-02, residual sum |G_v|/h_l = 5.832e-08
 odd d: gamma_1/gamma_0 = 0.0000
-odd d: asymptotic amplitude of the derivative terms <= [0.031424667868724565252389476322242162629 +/- 2.82e-40] (leading [0.031424647993427999999999999999999999999 +/- 4.78e-40])
-tail t >= 1500: g >= [2.8514973558081047464051224426907945669e-5 +/- 4.13e-43] (need >= -eta = -2.000e-05)
-  2000 intervals, at t = 191.10, min g(mid) = -5.221e-06 (72s)
-  4000 intervals, at t = 388.10, min g(mid) = -5.221e-06 (137s)
-  6000 intervals, at t = 581.20, min g(mid) = -5.221e-06 (196s)
-  8000 intervals, at t = 773.90, min g(mid) = -5.221e-06 (255s)
-  10000 intervals, at t = 966.10, min g(mid) = -5.221e-06 (332s)
-  12000 intervals, at t = 1158.30, min g(mid) = -5.221e-06 (393s)
-  14000 intervals, at t = 1350.00, min g(mid) = -5.221e-06 (448s)
-covering of [0, 1500]: 15564 intervals (smallest width 1.25e-02), min g at midpoints -5.2209e-06  (489s)
-RESULT: d = 5: m1(R^5) <= exact <= 0.0382655250 ; chi(R^5) = chi_m(R^5) >= 27
+odd d: asymptotic amplitude of the derivative terms <= [0.024995127241170439813466884768711375617 +/- 3.10e-40] (leading [0.024995120380761000000000000000000000000 +/- 4.94e-40])
+tail t >= 1500: g >= [1.8794655401915728842550468412798111973e-5 +/- 3.82e-43] (need >= -eta = -2.000e-07)
+  2000 intervals, at t = 148.30, min g(mid) = -4.599e-08 (423s)
+  4000 intervals, at t = 346.90, min g(mid) = -4.599e-08 (799s)
+  6000 intervals, at t = 540.70, min g(mid) = -4.599e-08 (1186s)
+  8000 intervals, at t = 733.20, min g(mid) = -4.599e-08 (1574s)
+  10000 intervals, at t = 925.50, min g(mid) = -4.599e-08 (1954s)
+  12000 intervals, at t = 1117.10, min g(mid) = -4.599e-08 (2332s)
+  14000 intervals, at t = 1309.10, min g(mid) = -4.599e-08 (2667s)
+covering of [0, 1500]: 15997 intervals (smallest width 1.56e-03), min g at midpoints -4.5992e-08  (3046s)
+RESULT: d = 5: m1(R^5) <= exact <= 0.0353500992 ; chi(R^5) = chi_m(R^5) >= 29
